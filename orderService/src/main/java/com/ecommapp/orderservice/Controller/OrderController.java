@@ -28,7 +28,7 @@ public class OrderController {
     public ResponseEntity<ApiResponse<OrderResponse>> confirmOrder(@PathVariable Long orderId){
         OrderResponse orderResponse = orderService.confirmOrder(orderId);
 
-        return ResponseEntity.ok(new ApiResponse<>("Order confirmer successfully", orderResponse));
+        return ResponseEntity.ok(new ApiResponse<>("Order confirmed successfully", orderResponse));
     }
 
     @PatchMapping("/{orderId}/cancel")

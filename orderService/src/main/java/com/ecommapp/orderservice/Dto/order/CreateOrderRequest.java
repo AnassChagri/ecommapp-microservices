@@ -7,9 +7,9 @@ import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 
 public record CreateOrderRequest(
-        @NotBlank
+        @NotBlank(message = "An order must have a customer")
         String customerId,
-        @NotEmpty
+        @NotEmpty(message = "Item(s) not added")
         List<@Valid OrderItemRequest> items
 ) {
 }

@@ -5,10 +5,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record OrderItemRequest(
-        @NotBlank
+        @NotBlank(message = "Product is required")
         String productId,
-        @NotNull
-        @Min(1)
+        @NotNull(message = "Quantity is required")
+        @Min(value = 1, message = "Quantity mus be greater than 0")
         Integer quantity
 ) {
 }

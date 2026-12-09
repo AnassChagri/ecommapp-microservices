@@ -18,20 +18,20 @@ public class DataInitializer {
     public CommandLineRunner initInventories(){
         return args -> {
             List<Inventory> inventories = List.of(
-                    createInventory("6afb9766fa79e29def3a5024", 20),
-                    createInventory("6afb9766fa79e29def3a5025", 15),
-                    createInventory("6afb9766fa79e29def3a5026", 30),
-                    createInventory("6afb9766fa79e29def3a5027", 10),
-                    createInventory("6afb9766fa79e29def3a5028", 8),
-                    createInventory("6afb9766fa79e29def3a5029", 12),
-                    createInventory("6afb9766fa79e29def3a502a", 10),
-                    createInventory("6afb9766fa79e29def3a502b", 5),
-                    createInventory("6afb9766fa79e29def3a502c", 7),
-                    createInventory("6afb9766fa79e29def3a502d", 15),
-                    createInventory("6afb9766fa79e29def3a502e", 20),
-                    createInventory("6afb9766fa79e29def3a502f", 25),
-                    createInventory("6afb9766fa79e29def3a5030", 30),
-                    createInventory("6afb9766fa79e29def3a5031", 18)
+                    createInventory("6b1111791a3a6b8c6b17e9bb", 20),
+                    createInventory("6b1111791a3a6b8c6b17e9bc", 15),
+                    createInventory("6b1111791a3a6b8c6b17e9bd", 30),
+                    createInventory("6b1111791a3a6b8c6b17e9be", 10),
+                    createInventory("6b1111791a3a6b8c6b17e9bf", 8),
+                    createInventory("6b1111791a3a6b8c6b17e9c0", 12),
+                    createInventory("6b1111791a3a6b8c6b17e9c1", 10),
+                    createInventory("6b1111791a3a6b8c6b17e9c2", 5),
+                    createInventory("6b1111791a3a6b8c6b17e9c3", 7),
+                    createInventory("6b1111791a3a6b8c6b17e9c4", 15),
+                    createInventory("6b1111791a3a6b8c6b17e9c5", 20),
+                    createInventory("6b1111791a3a6b8c6b17e9c6", 25),
+                    createInventory("6b1111791a3a6b8c6b17e9c7", 30),
+                    createInventory("6b1111791a3a6b8c6b17e9c8", 18)
             );
 
             for (Inventory inventory : inventories) {
