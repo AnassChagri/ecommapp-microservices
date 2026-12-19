@@ -29,9 +29,12 @@ public class InventoryServiceClient {
                 .toBodilessEntity();
     }
 
-    public void releaseReservation(String orderId){
+    public void releaseReservation(String orderId, boolean deleteReservations){
         inventoryRestClient.post()
-                .uri("/api/inventory/reservations/orders/{orderId}/release", orderId)
+                .uri(uriBuilder -> uriBuilder
+                        .path("api/inventory/reservations/orders/{orderId}/release")
+                        .queryParam("deleteReservations", deleteReservations)
+                        .build(orderId))
                 .retrieve()
                 .toBodilessEntity();
     }
