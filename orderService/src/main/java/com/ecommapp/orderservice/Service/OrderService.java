@@ -88,7 +88,7 @@ public class OrderService {
             }
         } catch (RuntimeException exception){
             try {
-                inventoryServiceClient.releaseReservation(savedOrder.getId().toString());
+                inventoryServiceClient.releaseReservation(savedOrder.getId().toString(), true);
 
             } catch (RuntimeException releaseException){
                 exception.addSuppressed(releaseException);
@@ -121,7 +121,7 @@ public class OrderService {
         if (order.getStatus() != OrderStatus.PENDING)
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Order already cancelled or confirmed");
 
-        inventoryServiceClient.releaseReservation(orderId.toString());
+        inventoryServiceClient.releaseReservation(orderId.toString(), false);
 
         order.setStatus(OrderStatus.CANCELLED);
 

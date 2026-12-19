@@ -41,3 +41,8 @@ build/
 ### Local Config ###
 **/application-local.properties
 **/application-local.yml
+
+### Environment variables and secrets ###
+.env
+.env.*
+!.env.example

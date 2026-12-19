@@ -85,10 +85,12 @@ public class InventoryController {
     }
 
     @PostMapping("/reservations/orders/{orderId}/release")
-    public ResponseEntity<ApiResponse<Void>> releaseOrderReservations(@PathVariable String orderId){
+    public ResponseEntity<ApiResponse<Void>> releaseOrderReservations(@PathVariable String orderId,
+                                                                      @RequestParam(defaultValue = "false")
+                                                                      boolean deleteReservations){
 
-        inventoryService.releaseOrderReservation(orderId);
+        inventoryService.releaseOrderReservation(orderId, deleteReservations);
 
-        return ResponseEntity.ok(new ApiResponse<>("Order reservation released successfully", null));
+        return ResponseEntity.ok(new ApiResponse<>("Order reservations released successfully", null));
     }
 }

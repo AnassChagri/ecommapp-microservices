@@ -114,11 +114,21 @@ public class InventoryService {
     }
 
     @Transactional
-    public void releaseOrderReservation(String orderId){
+    public void releaseOrderReservation(String orderId, boolean deleteReservations){
+        List<StockReservation> reservations = stockReservationRepository.findByOrderId(orderId);
+
+        if (reservations.isEmpty()){
+            if (deleteReservations)
+                return;
+
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                    "No reservations found for this order : " +orderId);
+        }
+
         Map<String, Integer> quantitiesByProduct = new HashMap<>();
         Map<String, Inventory> inventories = new HashMap<>();
 
-        List<StockReservation> reservations = getValidatedReservations(orderId, quantitiesByProduct, inventories);
+        getValidatedReservations(orderId, quantitiesByProduct, inventories);
 
         for (Map.Entry<String, Integer> entry : quantitiesByProduct.entrySet()){
             Inventory inventory = inventories.get(entry.getKey());
@@ -128,9 +138,10 @@ public class InventoryService {
             inventory.setAvailableQuantity(inventory.getAvailableQuantity() + entry.getValue());
         }
 
-        for (StockReservation reservation : reservations){
-            reservation.setStatus(ReservationStatus.RELEASED);
-        }
+        if (deleteReservations)
+            stockReservationRepository.deleteAll(reservations);
+        else
+            reservations.forEach(reservation -> reservation.setStatus(ReservationStatus.RELEASED));
 
     }
 
