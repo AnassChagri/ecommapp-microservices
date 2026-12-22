@@ -20,6 +20,7 @@
         <module>inventoryService</module>
         <module>orderService</module>
         <module>discoveryServer</module>
+        <module>apiGateway</module>
     </modules>
 
     <properties>
