@@ -32,7 +32,7 @@ public class InventoryServiceClient {
     public void releaseReservation(String orderId, boolean deleteReservations){
         inventoryRestClient.post()
                 .uri(uriBuilder -> uriBuilder
-                        .path("api/inventory/reservations/orders/{orderId}/release")
+                        .path("/api/inventory/reservations/orders/{orderId}/release")
                         .queryParam("deleteReservations", deleteReservations)
                         .build(orderId))
                 .retrieve()
